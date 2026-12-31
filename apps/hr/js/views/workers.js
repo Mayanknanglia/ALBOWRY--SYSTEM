@@ -202,6 +202,11 @@ window.ViewWorkers = (function(){
             updatedAt:new Date().toISOString()
           });
           if(!existing){w.createdAt=new Date().toISOString();db.workers.push(w);}
+          else{
+            // CRITICAL FIX: Copy changes back to the ORIGINAL worker in the array
+            const idx=db.workers.findIndex(x=>x.id===w.id);
+            if(idx>=0)Object.assign(db.workers[idx],w);
+          }
           if(w.projectId){const p=db.projects.find(x=>x.id===w.projectId);if(p&&!p.workerIds.includes(w.id))p.workerIds.push(w.id);}
           S.log((existing?'Updated':'Added')+' worker '+w.name+' ('+w.code+') · '+w.category+' · '+w.payBasis,'worker');
           S.save();close();UI.toast((existing?'Worker updated':'Worker added successfully'));
