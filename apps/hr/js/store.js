@@ -9,7 +9,7 @@ window.S = (function(){
 
   /* ---------- Global presets ---------- */
   const COUNTRY_PRESETS = {
-    AE:{label:'United Arab Emirates',currency:'AED',weekStart:1,weekend:[0],workingDays:26,dutyHours:8,otMultiplier:1.25,grace:15,annualLeave:30,sickLeave:15},
+    AE:{label:'United Arab Emirates',currency:'AED',weekStart:1,weekend:[0],workingDays:26,dutyHours:8,otMultiplier:1,grace:15,annualLeave:30,sickLeave:15},
     SA:{label:'Saudi Arabia',currency:'SAR',weekStart:0,weekend:[5],workingDays:26,dutyHours:8,otMultiplier:1.5,grace:15,annualLeave:30,sickLeave:15},
     IN:{label:'India',currency:'INR',weekStart:0,weekend:[0],workingDays:26,dutyHours:8,otMultiplier:2,grace:10,annualLeave:12,sickLeave:12},
     GB:{label:'United Kingdom',currency:'GBP',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:28,sickLeave:5},
@@ -18,12 +18,12 @@ window.S = (function(){
     SG:{label:'Singapore',currency:'SGD',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:15,annualLeave:14,sickLeave:14},
     AU:{label:'Australia',currency:'AUD',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:20,sickLeave:10},
     CA:{label:'Canada',currency:'CAD',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:15,sickLeave:10},
-    QA:{label:'Qatar',currency:'QAR',weekStart:0,weekend:[5],workingDays:26,dutyHours:8,otMultiplier:1.25,grace:15,annualLeave:28,sickLeave:15},
-    KW:{label:'Kuwait',currency:'KWD',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.25,grace:15,annualLeave:30,sickLeave:15},
-    OM:{label:'Oman',currency:'OMR',weekStart:0,weekend:[5],workingDays:26,dutyHours:8,otMultiplier:1.25,grace:15,annualLeave:30,sickLeave:15},
-    BH:{label:'Bahrain',currency:'BHD',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.25,grace:15,annualLeave:30,sickLeave:15},
+    QA:{label:'Qatar',currency:'QAR',weekStart:0,weekend:[5],workingDays:26,dutyHours:8,otMultiplier:1,grace:15,annualLeave:28,sickLeave:15},
+    KW:{label:'Kuwait',currency:'KWD',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1,grace:15,annualLeave:30,sickLeave:15},
+    OM:{label:'Oman',currency:'OMR',weekStart:0,weekend:[5],workingDays:26,dutyHours:8,otMultiplier:1,grace:15,annualLeave:30,sickLeave:15},
+    BH:{label:'Bahrain',currency:'BHD',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1,grace:15,annualLeave:30,sickLeave:15},
     TR:{label:'Türkiye',currency:'TRY',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:14,sickLeave:10},
-    PH:{label:'Philippines',currency:'PHP',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.25,grace:10,annualLeave:12,sickLeave:10},
+    PH:{label:'Philippines',currency:'PHP',weekStart:0,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1,grace:10,annualLeave:12,sickLeave:10},
     NP:{label:'Nepal',currency:'NPR',weekStart:0,weekend:[6],workingDays:26,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:12,sickLeave:10},
     PK:{label:'Pakistan',currency:'PKR',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:14,sickLeave:10},
     LK:{label:'Sri Lanka',currency:'LKR',weekStart:1,weekend:[5,6],workingDays:22,dutyHours:8,otMultiplier:1.5,grace:10,annualLeave:14,sickLeave:10},
@@ -189,6 +189,8 @@ window.S = (function(){
     if(!Array.isArray(DB.settings.weekendDays))DB.settings.weekendDays=d.weekendDays;
     DB.settings.security=Object.assign({},d.security,DB.settings.security||{});
     if(!DB.settings.security.passwordHash){DB.settings.security.passwordHash=hashPw('albowry123');DB.settings.security.passwordChanged=false;}
+    // Force OT multiplier to 1x if still on old default 1.25
+    if(Number(DB.settings.overtimeMultiplier)===1.25)DB.settings.overtimeMultiplier=1;
     ['workers','projects','leaveRequests','activity','gratuity'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});
     ['attendance','payroll'].forEach(k=>{if(!DB[k]||typeof DB[k]!=='object')DB[k]={};});
   }
@@ -583,7 +585,7 @@ window.S = (function(){
       monthlySalary:r[4]==='monthly'?r[5]:0,
       hourlyRate:r[4]==='hourly'?[45,42,38,35,40,50,55,48][i%8]:0,
       dailyRate:r[4]==='daily'?[150,140,130,160,145,125][i%6]:0,
-      dutyHours:8,otMultiplier:1.25,shiftStart:r[6],shiftEnd:r[7],breakMinutes:0,
+      dutyHours:8,otMultiplier:1,shiftStart:r[6],shiftEnd:r[7],breakMinutes:0,
       joinDate:r[8],contractStart:r[8],contractEnd:r[9],projectId:r[10],
       phone:'+971 5'+pad(20+i*7)+' '+pad(1000+i*113),
       emergencyPhone:'+971 50 445 889'+i,
