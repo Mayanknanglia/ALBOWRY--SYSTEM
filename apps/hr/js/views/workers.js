@@ -114,7 +114,7 @@ window.ViewWorkers = (function(){
       id:S.uid('w'),code:'EMP-'+String(db.workers.length+1).padStart(3,'0'),name:'',role:'Carpenter',department:'Production',
       category:'Permanent',employmentType:'permanent',payBasis:'monthly',status:'Active',
       monthlySalary:0,hourlyRate:0,dailyRate:0,dutyHours:db.settings.defaultDutyHours,
-      otMultiplier:db.settings.overtimeMultiplier,shiftStart:'08:00',shiftEnd:'16:00',breakMinutes:0,
+      otMultiplier:db.settings.overtimeMultiplier||1,shiftStart:'08:00',shiftEnd:'16:00',breakMinutes:0,
       joinDate:S.today(),contractStart:S.today(),contractEnd:'',projectId:'',
       phone:'',emergencyPhone:'',nationality:'',idNumber:'',passportNumber:'',bankName:'',iban:'',address:'',notes:'',
       annualLeaveBalance:db.settings.leaveTypes.find(t=>t.id==='annual')?.balance||30,
