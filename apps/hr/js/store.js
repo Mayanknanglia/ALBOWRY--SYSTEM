@@ -249,7 +249,7 @@ window.S = (function(){
     if(w.payBasis==='daily')return num(w.dailyRate)/eh;
     return num(w.monthlySalary)/(num(DB.settings.workingDaysPerMonth,26)*eh);
   }
-  function otMultiplierOf(w){return num(w.otMultiplier,DB.settings.overtimeMultiplier)||1.25;}
+  function otMultiplierOf(w){return num(DB.settings.overtimeMultiplier)||num(w?.otMultiplier)||1.25;}
 
   /* ---------- Attendance helpers ---------- */
   function day(date,create){
