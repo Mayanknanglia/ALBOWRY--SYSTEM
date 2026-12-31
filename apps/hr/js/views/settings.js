@@ -197,7 +197,7 @@ window.ViewSettings = (function(){
     if(v('currency'))s.currency=v('currency').toUpperCase();
     if(v('workingDays'))s.workingDaysPerMonth=S.num(v('workingDays'),26);
     if(v('dutyHours'))s.defaultDutyHours=S.num(v('dutyHours'),8);
-    if(v('otMult'))s.overtimeMultiplier=S.num(v('otMult'),1.25);
+    if(v('otMult'))s.overtimeMultiplier=S.num(v('otMult'),1);
     if(v('grace')!=null)s.lateGraceMinutes=S.num(v('grace'),15);
     if(v('lateDeduct')!=null)s.lateDeductionPerDay=S.num(v('lateDeduct'),0);
     if(v('weekStart')!=null)s.weekStart=Number(v('weekStart'));
@@ -211,3 +211,4 @@ window.ViewSettings = (function(){
   }
   return {render,setTab:t=>{tab=t;}};
 })();
+
