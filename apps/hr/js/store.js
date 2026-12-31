@@ -89,7 +89,7 @@ window.S = (function(){
       },
       countryPreset:'AE', currency:'AED',
       weekStart:1, weekendDays:[0], workingDaysPerMonth:26,
-      defaultDutyHours:8, overtimeMultiplier:1.25, overtimeRoundMinutes:15,
+      defaultDutyHours:8, overtimeMultiplier:1, overtimeRoundMinutes:15,
       lateGraceMinutes:15, lateDeductionPerDay:0,
       halfDayHours:4, payrollCutoffDay:0,
       payslipPrefix:'ABC-PS', showLogoOnPayslip:true, gratuityPreset:'uae_new',
@@ -249,7 +249,7 @@ window.S = (function(){
     if(w.payBasis==='daily')return num(w.dailyRate)/eh;
     return num(w.monthlySalary)/(num(DB.settings.workingDaysPerMonth,26)*eh);
   }
-  function otMultiplierOf(w){return num(DB.settings.overtimeMultiplier)||num(w?.otMultiplier)||1.25;}
+  function otMultiplierOf(w){return num(DB.settings.overtimeMultiplier)||num(w?.otMultiplier)||1;}
 
   /* ---------- Attendance helpers ---------- */
   function day(date,create){
