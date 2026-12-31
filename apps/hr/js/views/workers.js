@@ -73,7 +73,7 @@ window.ViewWorkers = (function(){
           <td>${S.esc(w.role||'—')}</td>
           <td>${UI.categoryBadge(w)}</td>
           <td>${UI.payBasisBadge(w)}<div class="money small" style="margin-top:2px">${rate(w)}</div></td>
-          <td class="nowrap"><b>${w.dutyHours||8}h</b>/day<div class="tiny muted">${S.esc(w.shiftStart||'08:00')}–${S.esc(w.shiftEnd||'16:00')} · OT ${w.otMultiplier||S.get().settings.overtimeMultiplier}×</div></td>
+          <td class="nowrap"><b>${w.dutyHours||8}h</b>/day<div class="tiny muted">${S.esc(w.shiftStart||'08:00')}–${S.esc(w.shiftEnd||'16:00')} · OT ${S.get().settings.overtimeMultiplier||w.otMultiplier||1}×</div></td>
           <td class="nowrap small">${S.shortDate(w.contractStart||w.joinDate)}<br><span class="muted">to ${w.contractEnd?S.shortDate(w.contractEnd):'Open / Permanent'}</span></td>
           <td class="small">${prj?S.esc(prj.name):'<span class="muted">Unassigned</span>'}</td>
           <td><span class="badge ${w.status==='Active'?'green':w.status==='Completed'?'blue':''}">${S.esc(w.status)}</span></td>
