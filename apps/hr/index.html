@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Bowry HR — Workforce, Attendance & Payroll</title>
+  <meta name="description" content="Al Bowry Carpentry L.L.C.SP — Complete manual-first workforce, attendance, leave, payroll, payslip & reporting suite." />
+  <link rel="icon" href="assets/abc-mark.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============ LOGIN / PASSWORD SCREEN ============ -->
+  <div id="loginOverlay" class="login-overlay show">
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+    <div class="login-card" id="loginCard">
+      <img class="login-logo" src="assets/abc-full-logo.png" alt="Al Bowry Carpentry" />
+      <div class="login-app">Al Bowry HR</div>
+      <div class="login-tag">People · Process · Progress</div>
+      <div class="login-user">
+        <span class="avatar-sm" id="loginAvatar">MN</span>
+        <div>
+          <div class="login-welcome" id="loginWelcome">Welcome back</div>
+          <div class="login-role" id="loginRole">HR Administrator</div>
+        </div>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <div class="login-field">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="loginPassword" placeholder="Enter system password" autocomplete="current-password" />
+          <button type="button" id="loginToggle" class="login-eye" title="Show / hide password">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="login-error" id="loginError" hidden></div>
+        <button class="login-btn" type="submit" id="loginBtn"><span id="loginBtnTxt">Unlock System</span></button>
+      </form>
+      <div class="login-caps" id="loginCaps" hidden>⚠ Caps Lock ON hai — password dhyan se daalein</div>
+      <label class="login-remember"><input type="checkbox" id="loginRemember" /> Is device par yaad rakhein (30 din)</label>
+      <div class="login-hint" id="loginHint" hidden style="display:none!important">
+        
+      </div>
+      <div class="login-foot">AL BOWRY CARPENTRY L.L.C.SP · SHARJAH, UAE</div>
+    </div>
+  </div>
+
+  <!-- ============ APP SHELL (photo-style sidebar layout) ============ -->
+  <div class="app-shell" id="appShell">
+    <!-- Dark navy sidebar -->
+    <aside class="sidebar">
+      <div class="side-brand" data-nav="dashboard" title="Al Bowry HR — Home">
+        <span class="side-logo"><img src="assets/abc-mark.png" alt="ABC" /></span>
+        <span class="side-brand-txt"><b>Albowry HR</b><small>People · Process · Progress</small></span>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Main navigation"></nav>
+      <div class="side-bottom">
+        <div class="side-company">
+          <img src="assets/abc-mark.png" alt="" />
+          <div><b>AL BOWRY CARPENTRY</b><small>A Branch of Albowry · Sharjah, UAE</small></div>
+        </div>
+        <button class="side-theme" id="btnTheme" title="Toggle Light / Dark appearance"></button>
+        <button class="side-lock" id="btnLock" title="Lock the system">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="lbl">Lock System</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main column -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="top-search" id="topSearch" title="Search commands, workers & modules (Ctrl+K)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span>Search in HR System…</span>
+          <kbd>Ctrl + K</kbd>
+        </button>
+        <div class="top-right">
+          <span class="mb-save" id="saveIndicator" title="All changes saved locally"><span class="dot"></span> Saved</span>
+          <button class="top-bell" id="btnBell" title="Pending leave approvals">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-badge" id="bellBadge" hidden>0</span>
+          </button>
+          <button class="top-user" id="btnUser" title="Admin profile & quick actions">
+            <span class="avatar-sm" id="topAvatar">MN</span>
+            <span class="top-user-txt"><b id="topUserName">Admin</b><small id="topUserRole">HR Administrator</small></span>
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active view -->
+      <section class="view-root" id="viewRoot"></section>
+
+      <!-- Status bar -->
+      <footer class="statusbar">
+        <span class="sb-left"><span class="sb-dot"></span><span id="sbLogin">System Online</span></span>
+        <span class="sb-right">Albowry HR v2.0.0 &nbsp;|&nbsp; Powered by Albowry Technologies</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Sheet / Modal host -->
+  <div class="sheet-host" id="sheetHost"></div>
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost"></div>
+  <!-- Command palette -->
+  <div class="cmd-host" id="cmdHost"></div>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/letterhead.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/workers.js"></script>
+  <script src="js/views/attendance.js"></script>
+  <script src="js/views/leaves.js"></script>
+  <script src="js/views/payroll.js"></script>
+  <script src="js/views/projects.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
