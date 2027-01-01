@@ -247,6 +247,8 @@ window.S = (function(){
   function hourlyRateOf(w){
     if(!w)return 0;
     const eh=num(w.dutyHours,DB.settings.defaultDutyHours)||8;
+    // Priority: explicit hourlyRate > payBasis calculation
+    if(w.hourlyRate && num(w.hourlyRate) > 0) return num(w.hourlyRate);
     if(w.payBasis==='hourly')return num(w.hourlyRate);
     if(w.payBasis==='daily')return num(w.dailyRate)/eh;
     return num(w.monthlySalary)/(num(DB.settings.workingDaysPerMonth,26)*eh);
