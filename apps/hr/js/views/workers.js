@@ -191,6 +191,7 @@ window.ViewWorkers = (function(){
           Object.assign(w,{
             code:v('code'),name:v('name'),role:v('role'),department:v('department'),category:cat,
             employmentType:cat==='Permanent'?'permanent':'temporary',status:v('status'),
+            payBasis:v('payBasis'), // CRITICAL FIX: Save payBasis
             monthlySalary:S.num(v('monthlySalary')),hourlyRate:S.num(v('hourlyRate')),dailyRate:S.num(v('dailyRate')),
             dutyHours:S.num(v('dutyHours'),8),breakMinutes:S.num(v('breakMinutes')),
             otMultiplier:S.num(v('otMultiplier'),db.settings.overtimeMultiplier),
