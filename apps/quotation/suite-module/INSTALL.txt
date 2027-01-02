@@ -1,0 +1,48 @@
+AL BOWRY — QUOTATION APP  →  SUITE ME KAISE DAALEIN
+====================================================
+
+Ye folder suite (ALBOWRY--SYSTEM-main) me purani quotation app ki JAGAH jaata hai.
+Same Firebase project (albowrysuite), same collection/doc (albowry_suite / quotation),
+same localStorage key (albowry_quote_db_v1) — is liye suite ka existing sync/auth chalta rahega.
+
+TAREEQA (2 minute)
+------------------
+1. Apni suite repo me purana folder backup karein:
+      ALBOWRY--SYSTEM-main/apps/quotation  ->  rename:  apps/quotation-OLD
+
+2. Is folder ka andar ka saara content:
+      suite-module/apps/quotation/*
+   copy karke yahan paste karein:
+      ALBOWRY--SYSTEM-main/apps/quotation/
+
+   (matlab apps/quotation/index.html, apps/quotation/css/, apps/quotation/js/, apps/quotation/assets/)
+
+3. Suite ki index.html me app ka path pehle se sahi hai:
+      'quotation': 'apps/quotation/index.html'
+   Kuch badalna nahi hai.
+
+4. GitHub par push karein / hosting par upload karein, phir suite khol ke login karein
+   aur "Quotation" tile dabayein.
+
+PEHLI BAAR KHOLNE PAR
+---------------------
+Purani app ka data localStorage key albowry_quote_db_v1 me milega to app use khud
+migrate kar leta hai:
+  - materials  -> Raw Materials (unit se kind: sheet / area / length / piece)
+  - customers / clients -> Customers
+  - quotations + items  -> Quotations (har item lump-sum line ban jata hai)
+  - poora purana JSON "db.legacy" me safe rehta hai (kuch delete nahi hota)
+Uske baad ek push hota hai, is liye Firestore me naya format save ho jata hai.
+
+SYNC KAISE CHALTA HAI
+---------------------
+- Suite shell Firebase handle karta hai. App me koi firebase.initializeApp nahi (double init error nahi).
+- Save hote hi app parent.syncToCloud('quotation') call karta hai  ->  albowry_suite/quotation.payload
+- Suite khulte waqt cloud data pehle pull hota hai (Firebase hi truth).
+- App ke topbar me pill: ☁ Synced / ⟳ Syncing… / ⚠ Sync error / ● Local only
+- Suite ke andar app ka apna logo/topbar chhup jaata hai (in-suite class) — double branding nahi.
+
+ZAROORI
+-------
+- js/data.js ka KEY = 'albowry_quote_db_v1' — ye NA badlein, warna suite sync tootega.
+- Akela (GitHub Pages) bhi chala sakte hain: pill par click -> suite email/password -> cloud on.
